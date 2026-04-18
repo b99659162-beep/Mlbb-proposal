@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Play MLBB With Me?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffb6d9, #ffd6f6, #ffe6f2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.3);
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff1493;
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #a1005d;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      padding: 15px 25px;
+      font-size: 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s ease;
+      position: relative;
+    }
+
+    #yesBtn {
+      background: #ff69b4;
+      color: white;
+    }
+
+    .tricky {
+      background: #fff0f8;
+      color: #ff1493;
+      position: absolute;
+    }
+
+    .flower, .butterfly, .princess {
+      position: absolute;
+      font-size: 2rem;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    .flower { top: 10%; left: 10%; }
+    .butterfly { top: 20%; right: 15%; }
+    .princess { bottom: 15%; left: 20%; }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,182,217,0.95);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      animation: fadeIn 1s ease;
+    }
+
+    .popup h2 {
+      color: white;
+      font-size: 3rem;
+      text-align: center;
+    }
+
+    .firework {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: white;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(15);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flower">🌸</div>
+  <div class="butterfly">🦋</div>
+  <div class="princess">👑</div>
+
+  <div class="container">
+    <h1>Will You Be My Partner For Playing MLBB? 💖</h1>
+    <p>Choose carefully ☺</p>
+
+    <div class="buttons" style="height:120px; width:300px; margin:auto;">
+      <button id="yesBtn">Yes 💕</button>
+      <button class="tricky" id="noBtn" style="top:0; left:120px;">No 😅</button>
+      <button class="tricky" id="maybeBtn" style="top:60px; left:20px;">Maybe 🤔</button>
+      <button class="tricky" id="seeBtn" style="top:60px; left:180px;">Let's See 👀</button>
+    </div>
+  </div>
+
+  <div class="popup" id="popup">
+    <h2>I knew you would say yes ☺💖</h2>
+  </div>
+
+  <script>
+    const trickyButtons = document.querySelectorAll('.tricky');
+
+    trickyButtons.forEach(button => {
+      button.addEventListener('mouseover', () => {
+        const maxX = window.innerWidth - button.offsetWidth - 50;
+        const maxY = window.innerHeight - button.offsetHeight - 50;
+
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        button.style.left = randomX + 'px';
+        button.style.top = randomY + 'px';
+      });
+    });
+
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      const popup = document.getElementById('popup');
+      popup.style.display = 'flex';
+
+      for (let i = 0; i < 20; i++) {
+        const firework = document.createElement('div');
+        firework.classList.add('firework');
+
+        firework.style.left = Math.random() * window.innerWidth + 'px';
+        firework.style.top = Math.random() * window.innerHeight + 'px';
+        firework.style.background = `hsl(${Math.random() * 360}, 100%, 70%)`;
+
+        popup.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        }, 1000);
+      }
+    });
+  </script>
+
+</body>
+</html>
